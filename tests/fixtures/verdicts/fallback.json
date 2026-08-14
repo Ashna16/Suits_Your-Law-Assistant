@@ -1,0 +1,18 @@
+{
+  "outcome": "fallback",
+  "urgency": "none",
+  "urgencyRationale": null,
+  "fallback": {
+    "isFallback": true,
+    "status": "provider_unavailable",
+    "reason": "Search provider returned a 503 error after three retries. Unable to verify the claim against live sources."
+  },
+  "summary": "Sentinel was unable to fully verify this claim because the search provider was temporarily unavailable. The result shown is a conservative fallback and has not been verified against live sources.",
+  "factualClaims": [],
+  "citationsRequired": false,
+  "checkedSources": [],
+  "uncertaintyReason": "Search provider unavailable; claim could not be verified against live sources.",
+  "legalBoundaryNotice": "Sentinel triages whether review may be needed. This is not legal advice. This result was produced using an offline fallback.",
+  "createdAt": "2026-08-14T11:00:00Z",
+  "correlationId": "e5f6a7b8-c9d0-1234-efab-345678901234"
+}
