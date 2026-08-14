@@ -1,0 +1,31 @@
+{
+  "rawRecord": {
+    "caseId": "case-identity-heavy-001",
+    "profile": {
+      "caseType": "us_employment_based",
+      "preferenceCategory": "EB-3",
+      "chargeabilityCountry": "PHILIPPINES",
+      "priorityDate": "2018-07-15",
+      "caseStatus": "pending",
+      "chartUseContext": "final_action_dates",
+      "notes": "Applicant SRC2190050002 filed by employer ACME Corp, A-number A123456789"
+    },
+    "identityFields": {
+      "applicantName": "Jane Doe",
+      "employer": "ACME Corp",
+      "role": "Software Engineer",
+      "receiptNumber": "SRC2190050002",
+      "passportNumber": "P1234567",
+      "aNumber": "A123456789",
+      "socialSecurityNumber": "123-45-6789",
+      "dateOfBirth": "1990-05-15T00:00:00Z",
+      "email": "jane.doe@example.com",
+      "phone": "+1-555-0123",
+      "address": "123 Main St, Anytown, USA",
+      "alienRegistrationNumber": "A123456789"
+    },
+    "createdAt": "2026-02-01T10:00:00Z",
+    "updatedAt": "2026-08-14T08:00:00Z"
+  },
+  "description": "Case with all identity-sensitive fields populated — projection must exclude ALL of them and detect patterns in free-text notes"
+}

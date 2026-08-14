@@ -1,0 +1,53 @@
+{
+  "description": "Canadian Express Entry case affected — CRS score meets latest draw cutoff",
+  "ruleResult": {
+    "ruleFamily": "ca_express_entry_matcher",
+    "ruleVersion": "1.0.0",
+    "caseType": "ca_express_entry",
+    "outcome": "affected",
+    "evidencePosture": "verified",
+    "riskLevel": "medium",
+    "urgency": "monitor",
+    "urgencyRationale": null,
+    "fallbackStatus": "none",
+    "fallbackReason": null,
+    "sourceReferences": [
+      {
+        "sourceId": "canada-express-entry-rounds",
+        "sourceSnapshotId": "ee-round-300-snapshot",
+        "sourceHash": "sha256:d4e5f6a7b8c9",
+        "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+        "publicationDate": "2026-08-01T00:00:00Z",
+        "effectiveDate": "2026-08-01T00:00:00Z",
+        "jurisdiction": "CA",
+        "sourceFamily": "express_entry_rounds"
+      }
+    ],
+    "requiredFieldsChecked": ["caseType", "programme", "crsScore", "profileStatus"],
+    "missingFields": [],
+    "summary": "The latest Express Entry draw included Federal Skilled Worker candidates with CRS scores at or above your score of 475.",
+    "auditTrace": {
+      "ruleFamily": "ca_express_entry_matcher",
+      "ruleVersion": "1.0.0",
+      "normalizedInputSummary": {
+        "caseType": "ca_express_entry",
+        "programme": "federal_skilled_worker",
+        "crsScore": 475,
+        "profileStatus": "active"
+      },
+      "sourceSnapshotIds": ["ee-round-300-snapshot"],
+      "missingFields": [],
+      "decisionPath": [
+        "load_case_projection",
+        "fetch_latest_draw",
+        "compare_crs_to_cutoff",
+        "score_meets_cutoff",
+        "classify_as_affected"
+      ],
+      "outcome": "affected",
+      "executionDurationMs": 35
+    },
+    "evaluatedAt": "2026-08-14T10:02:00Z",
+    "correlationId": "c3d4e5f6-a7b8-9012-cdef-123456789012"
+  }
+}

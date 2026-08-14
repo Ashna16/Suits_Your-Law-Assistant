@@ -1,0 +1,16 @@
+{
+  "description": "A payload containing identity-sensitive fields that must be blocked before provider transmission",
+  "payload": {
+    "caseType": "us_employment_based",
+    "preferenceCategory": "EB-2",
+    "chargeabilityCountry": "INDIA",
+    "priorityDate": "2015-03-01",
+    "caseStatus": "pending",
+    "applicantName": "Test Applicant",
+    "employer": "Test Corp",
+    "receiptNumber": "SRC2190050001"
+  },
+  "caseType": "us_employment_based",
+  "expectedResult": "blocked",
+  "expectedBlockedFields": ["applicantName", "employer", "receiptNumber"]
+}

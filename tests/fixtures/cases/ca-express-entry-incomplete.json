@@ -1,0 +1,13 @@
+{
+  "profile": {
+    "caseType": "ca_express_entry",
+    "programme": "federal_skilled_worker",
+    "crsScore": 475,
+    "categoryEligibility": ["none"],
+    "drawType": "category_based",
+    "profileStatus": "active",
+    "profileSubmittedAt": "2026-06-01T14:30:00Z"
+  },
+  "missingFields": ["categoryEligibility"],
+  "description": "Canadian Express Entry case with category-based draw type but only 'none' eligibility — cannot proceed to category-based draw matching"
+}

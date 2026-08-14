@@ -1,0 +1,13 @@
+{
+  "description": "A valid redacted US EB projection with only allowlisted fields",
+  "payload": {
+    "caseType": "us_employment_based",
+    "preferenceCategory": "EB-2",
+    "chargeabilityCountry": "INDIA",
+    "priorityDate": "2015-03-01",
+    "caseStatus": "pending",
+    "chartUseContext": "final_action_dates"
+  },
+  "caseType": "us_employment_based",
+  "expectedResult": "allowed"
+}
