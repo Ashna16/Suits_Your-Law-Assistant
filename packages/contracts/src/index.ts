@@ -159,3 +159,43 @@ export type {
   ProviderBoundaryPolicy,
   ProviderBoundaryValidationResult,
 } from './provider-boundary.js';
+
+// Deterministic rule contracts
+export {
+  RuleFamily,
+  EvidencePosture,
+  MissingFieldReason,
+  MissingFieldEntrySchema,
+  RiskLevel,
+  SourceReferenceSchema,
+  AuditTraceSchema,
+  DeterministicRuleResultSchema,
+  RuleContractErrorSchema,
+  validateRuleResult,
+  isValidRuleResult,
+  getRuleResultErrors,
+  validateAuditTrace,
+  validateSourceReference,
+  detectIdentityFieldsInTrace,
+} from './deterministic-rule.js';
+
+export type {
+  MissingFieldEntry,
+  SourceReference,
+  AuditTrace,
+  DeterministicRuleResult,
+  RuleContractError,
+} from './deterministic-rule.js';
+
+// Rule result builders
+export {
+  buildRuleResult,
+  buildVerifiedResult,
+  buildInsufficientEvidenceResult,
+  buildFallbackResult,
+  RuleResultValidationError,
+} from './rule-result-builders.js';
+
+export type {
+  RuleResultInput,
+} from './rule-result-builders.js';
