@@ -1,0 +1,21 @@
+{
+  "description": "A redaction audit record tracking what was redacted from a case projection",
+  "record": {
+    "auditId": "audit-redact-001",
+    "caseId": "case-us-eb2-001",
+    "redactedFields": ["applicantName", "employer", "receiptNumber", "passportNumber"],
+    "redactionTimestamp": "2026-08-14T08:30:00Z",
+    "expiresAt": "2027-08-14T08:30:00Z",
+    "legalHoldActive": false,
+    "projectionHash": "sha256:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+  },
+  "legalHoldRecord": {
+    "auditId": "audit-redact-002",
+    "caseId": "case-us-eb2-002",
+    "redactedFields": ["applicantName", "employer"],
+    "redactionTimestamp": "2026-06-01T10:00:00Z",
+    "expiresAt": "2026-07-01T10:00:00Z",
+    "legalHoldActive": true,
+    "projectionHash": "sha256:b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3"
+  }
+}

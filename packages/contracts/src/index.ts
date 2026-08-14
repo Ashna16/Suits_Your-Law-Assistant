@@ -125,3 +125,37 @@ export type {
   RedactedProjection,
   ProjectionValidationResult,
 } from './privacy-projection.js';
+
+// Retention policies
+export {
+  ArtifactClass,
+  ARTIFACT_CLASSES,
+  DeletionMode,
+  RetentionPolicyEntrySchema,
+  RetentionPolicyMatrixSchema,
+  RedactionAuditRecordSchema,
+  validateRetentionPolicies,
+  findRetentionPolicy,
+  findMissingRetentionClasses,
+  isExpiryBlockedByLegalHold,
+} from './retention.js';
+
+export type {
+  RetentionPolicyEntry,
+  RetentionPolicyMatrix,
+  RedactionAuditRecord,
+} from './retention.js';
+
+// Provider boundary
+export {
+  ProviderMode,
+  ProviderBoundaryPolicySchema,
+  validateProviderBoundaryPolicy,
+  validateProviderPayload,
+  requiresFallback,
+} from './provider-boundary.js';
+
+export type {
+  ProviderBoundaryPolicy,
+  ProviderBoundaryValidationResult,
+} from './provider-boundary.js';

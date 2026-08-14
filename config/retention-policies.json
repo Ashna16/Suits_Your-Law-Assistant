@@ -1,0 +1,76 @@
+{
+  "policyVersion": "1.0.0",
+  "updatedAt": "2026-08-14T00:00:00Z",
+  "policies": [
+    {
+      "artifactClass": "case_record",
+      "owner": "case-management",
+      "defaultRetentionDays": 2555,
+      "deletionMode": "soft_delete",
+      "exportEligible": true,
+      "legalHoldSupported": true,
+      "auditRequired": true,
+      "reviewCadence": "annual"
+    },
+    {
+      "artifactClass": "redaction_map",
+      "owner": "privacy-gateway",
+      "defaultRetentionDays": 365,
+      "deletionMode": "hard_delete",
+      "exportEligible": false,
+      "legalHoldSupported": true,
+      "auditRequired": true,
+      "reviewCadence": "quarterly"
+    },
+    {
+      "artifactClass": "provider_payload_audit",
+      "owner": "privacy-gateway",
+      "defaultRetentionDays": 90,
+      "deletionMode": "archive_then_delete",
+      "exportEligible": false,
+      "legalHoldSupported": true,
+      "auditRequired": true,
+      "reviewCadence": "monthly"
+    },
+    {
+      "artifactClass": "verdict_audit_log",
+      "owner": "audit-service",
+      "defaultRetentionDays": 2555,
+      "deletionMode": "archive_then_delete",
+      "exportEligible": true,
+      "legalHoldSupported": true,
+      "auditRequired": true,
+      "reviewCadence": "annual"
+    },
+    {
+      "artifactClass": "source_snapshot",
+      "owner": "source-verification",
+      "defaultRetentionDays": 1825,
+      "deletionMode": "archive_then_delete",
+      "exportEligible": true,
+      "legalHoldSupported": false,
+      "auditRequired": true,
+      "reviewCadence": "semi-annual"
+    },
+    {
+      "artifactClass": "review_decision",
+      "owner": "review-workflow",
+      "defaultRetentionDays": 2555,
+      "deletionMode": "soft_delete",
+      "exportEligible": true,
+      "legalHoldSupported": true,
+      "auditRequired": true,
+      "reviewCadence": "annual"
+    },
+    {
+      "artifactClass": "operational_telemetry",
+      "owner": "observability",
+      "defaultRetentionDays": 30,
+      "deletionMode": "hard_delete",
+      "exportEligible": false,
+      "legalHoldSupported": false,
+      "auditRequired": false,
+      "reviewCadence": "monthly"
+    }
+  ]
+}
