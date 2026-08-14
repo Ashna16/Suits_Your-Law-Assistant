@@ -71,3 +71,57 @@ export type {
   CitationReference,
   GroundedFactualClaim,
 } from './citation.js';
+
+// Case field contracts
+export {
+  CaseType,
+  UsEbCategory,
+  ChargeabilityCountry,
+  ChartUseContext,
+  CaseStatus,
+  ExpressEntryProgramme,
+  DrawType,
+  CategoryEligibility,
+  ProfileStatus,
+  IDENTITY_SENSITIVE_FIELDS,
+  IdentityFieldsSchema,
+  UsEmploymentBasedCaseSchema,
+  CaExpressEntryCaseSchema,
+  CaseProfileSchema,
+  RawCaseRecordSchema,
+  US_EB_REQUIRED_MATCH_FIELDS,
+  CA_EE_REQUIRED_MATCH_FIELDS,
+  ValidationStatus,
+  validateUsEbCase,
+  validateCaEeCase,
+  validateCaseProfile,
+  getUsEbProjectionFields,
+  getCaEeProjectionFields,
+} from './case.js';
+
+export type {
+  IdentitySensitiveField,
+  IdentityFields,
+  UsEmploymentBasedCase,
+  CaExpressEntryCase,
+  CaseProfile,
+  RawCaseRecord,
+  CaseValidationResult,
+} from './case.js';
+
+// Privacy projection
+export {
+  RedactedProjectionSchema,
+  getProjectionAllowlist,
+  isIdentitySensitiveField,
+  detectIdentityFields,
+  detectIdentityInFreeText,
+  buildRedactedProjection,
+  buildRedactedProjectionFromRecord,
+  validateProjection,
+} from './privacy-projection.js';
+
+export type {
+  RedactedProjection,
+  ProjectionValidationResult,
+} from './privacy-projection.js';

@@ -1,0 +1,36 @@
+{
+  "profile": {
+    "caseType": "us_employment_based",
+    "preferenceCategory": "EB-2",
+    "chargeabilityCountry": "INDIA",
+    "priorityDate": "2015-03-01",
+    "caseStatus": "pending",
+    "chartUseContext": "final_action_dates",
+    "filingDate": "2020-06-15",
+    "i140ApprovalDate": "2019-11-20",
+    "concurrentFiling": false,
+    "notes": null
+  },
+  "rawRecord": {
+    "caseId": "case-us-eb2-001",
+    "profile": {
+      "caseType": "us_employment_based",
+      "preferenceCategory": "EB-2",
+      "chargeabilityCountry": "INDIA",
+      "priorityDate": "2015-03-01",
+      "caseStatus": "pending",
+      "chartUseContext": "final_action_dates",
+      "filingDate": "2020-06-15",
+      "i140ApprovalDate": "2019-11-20",
+      "concurrentFiling": false,
+      "notes": null
+    },
+    "identityFields": {
+      "applicantName": "Redacted Applicant",
+      "employer": "Redacted Corp",
+      "receiptNumber": "SRC2190050001"
+    },
+    "createdAt": "2026-01-15T10:00:00Z",
+    "updatedAt": "2026-08-14T08:00:00Z"
+  }
+}
