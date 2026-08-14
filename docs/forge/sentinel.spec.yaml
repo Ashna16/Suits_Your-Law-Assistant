@@ -1,0 +1,178 @@
+# Sentinel — machine-readable living specification
+#
+# Intent-first spec in the Opsera Forge model: intent and guardrails are
+# declared before code, every capability names the artifact that implements it,
+# and every data-handling rule names the boundary that enforces it. This file
+# is the source of truth the implementation is checked against, not a
+# description written after the fact.
+
+spec_version: 1
+name: sentinel
+title: Sentinel — immigration case impact analysis
+owner: hackathon-demo
+status: implemented
+
+intent: >
+  A person with a pending immigration case sees a headline, a forum post, or a
+  forwarded message and cannot tell whether it affects them. Today they either
+  panic-email their lawyer or ignore it. Sentinel answers one question against
+  live official sources and their own case file: does this actually change
+  anything for you, and what should you do about it.
+
+non_goals:
+  - Giving legal advice. Sentinel triages whether legal advice is needed.
+  - Predicting future policy. Only published, retrievable sources are used.
+  - Storing case data in any third-party system.
+
+actors:
+  - id: case_holder
+    description: Individual with a pending case. Uses the client view.
+  - id: lawyer
+    description: Holds many cases. Uses the lawyer dashboard.
+  - id: enterprise
+    description: Employer with immigration-dependent hires. Uses the enterprise view.
+
+# ---------------------------------------------------------------------------
+# Guardrails — enforced, not aspirational. Each names its enforcement point.
+# ---------------------------------------------------------------------------
+guardrails:
+  - id: no_identity_to_model
+    rule: >
+      Only the per-case `released` whitelist may leave the process toward a
+      model provider. Identity (name, employer, counsel) and identifiers
+      (passport/UCI, receipt number) are never in it.
+    enforced_by: server/store.js::redactedProjection
+    applies_to:
+      - server/reasoner.js (in-app LLM call)
+      - sentinel.pipe (RocketRide HTTP tool -> /api/cases/:id/redacted)
+    verification: >
+      GET /api/cases/ca-ee-001/redacted returns 4 of 19 fields and no holder
+      object. The sandbox's per-field release tags read from the same list,
+      and the Risk Assess trace reports the exact keys transmitted.
+
+  - id: server_side_case_records
+    rule: Case records are held server-side; the client receives only endpoint responses.
+    enforced_by: server/store.js (JSON file store)
+
+  - id: grounded_claims_only
+    rule: >
+      Every factual assertion in a verdict must be grounded in a retrieved
+      source. Policies, dates, draws and cut-off scores must never be invented.
+    enforced_by: server/reasoner.js::SYSTEM prompt + citations in verdict schema
+
+  - id: no_manufactured_urgency
+    rule: >
+      "affects_case" requires a change to this case's position, timeline,
+      eligibility or required action. General programme news does not qualify.
+      Escalation to contact_lawyer_now requires a time-sensitive change.
+    enforced_by: server/reasoner.js::SYSTEM prompt
+    verification: >
+      The Canada case's monitor run returns no_alert when the published draw
+      cut-off sits above the case's CRS score.
+
+  - id: honest_degradation
+    rule: >
+      When a provider is unavailable the system falls back to a deterministic
+      local reasoner and labels the result as a fallback. It must never present
+      stub output as live.
+    enforced_by: server/providers/*.js (degraded flag) + web verdict meta line
+
+  - id: simulated_delivery_is_labelled
+    rule: Alert delivery is simulated; the UI must say so rather than imply a message was sent.
+    enforced_by: web/src/App.jsx (alert banner — "simulated for demo")
+
+# ---------------------------------------------------------------------------
+# Capabilities — each maps to the artifact that implements it.
+# ---------------------------------------------------------------------------
+capabilities:
+  - id: claim_ingest
+    description: Parse a free-text claim into keywords, topics and search queries.
+    implemented_by: server/pipeline.js::ingestClaim
+
+  - id: web_verify
+    description: Verify the claim against live official sources.
+    implemented_by: server/providers/search.js
+    providers: [tavily, brave, serper, exa, perplexity]
+    fallback: deterministic offline stub
+
+  - id: case_match
+    description: Determine which fields of this specific case the claim touches.
+    implemented_by: server/matchers.js
+    rule_sets: [CA, US]
+
+  - id: isolated_evaluation
+    description: >
+      The decisive numeric comparison is executed in a Daytona sandbox, not in
+      the API process — the figures are parsed out of third-party pages, so the
+      evaluation that turns them into a verdict is isolated.
+    implemented_by: server/providers/sandbox.js
+    fallback: in-process computation, reported as isolated=false
+
+  - id: risk_assess
+    description: >
+      Reason over verified sources, the redacted case projection, and the
+      sandbox's computation — which the model is instructed to treat as
+      authoritative rather than recompute.
+    implemented_by: server/reasoner.js
+    providers: [anthropic, openai, gemini]
+    fallback: server/reasoner.js::localReasoner (rule-based, same source grounding)
+
+  - id: verdict
+    description: Structured decision returned to the case-holder.
+    schema:
+      affects_case: boolean
+      confidence: [high, medium, low]
+      claim_status: [confirmed, partially_confirmed, unconfirmed, contradicted]
+      action: [no_action, monitor, contact_lawyer_now]
+      headline: string
+      why: string[]
+      case_fields_used: string[]
+      citations: [{ url, why_it_matters }]
+
+  - id: proactive_monitor
+    description: System-initiated run of the same pipeline; raises an alert only if the case is affected.
+    implemented_by: server/index.js::/api/simulate-event
+
+  - id: usage_metering
+    description: One billable event per pipeline run, for usage-based billing.
+    implemented_by: server/usage.js
+    event_name: sentinel.case_check
+
+  - id: dependency_scan
+    description: Real vulnerability scan of this repo's own dependencies, surfaced in the enterprise view.
+    implemented_by: server/security.js
+    scanner: snyk when SNYK_TOKEN is set, otherwise npm audit
+
+# ---------------------------------------------------------------------------
+# Acceptance criteria — what "done" means, per delivery layer.
+# ---------------------------------------------------------------------------
+acceptance:
+  - layer: 1
+    criterion: A typed claim runs five stages and returns a grounded verdict for the Canada case.
+    status: verified
+  - layer: 2
+    criterion: Both cases run the identical pipeline; each exposes preloaded example claims.
+    status: verified
+  - layer: 3
+    criterion: Case records persist server-side across restart; lawyer dashboard lists all cases with status.
+    status: verified
+  - layer: 4
+    criterion: A monitor run raises an alert when affected and stays silent when not.
+    status: verified
+  - layer: 5
+    criterion: Enterprise view reframes the same data and surfaces a real dependency scan.
+    status: verified
+
+pipelines:
+  - id: sentinel_rocketride
+    file: sentinel.pipe
+    engine: rocketride
+    source_node: chat_1
+    components: 7
+    tools: [tool_http_request, tool_daytona]
+    model: llm_openai
+    status: starts on the real engine (task token issued); full run requires a
+      local engine so the pipeline can reach the Sentinel API on localhost
+    note: >
+      Web Verify and Match to Case File both go through this repo's own API, so
+      the RocketRide path enforces the same release whitelist as the in-app path.

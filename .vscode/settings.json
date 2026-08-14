@@ -1,0 +1,10 @@
+{
+  // Run the RocketRide engine on this machine. The pipeline calls the Sentinel
+  // API at http://localhost:8787, which a cloud engine cannot reach — a local
+  // engine resolves it with no tunnel and nothing exposed to the internet.
+  "rocketride.development.connectionMode": "local",
+  "rocketride.development.local.engineVersion": "latest",
+  "files.associations": {
+    "*.pipe": "json"
+  }
+}

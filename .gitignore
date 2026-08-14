@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+server/data/usage-log.jsonl
+server/data/store.json
+server/data/security-scan.json
+
+# Local Claude Code settings — records approved commands, which can include
+# tokens passed on a command line.
+.claude/settings.local.json

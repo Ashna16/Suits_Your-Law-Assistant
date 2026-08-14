@@ -1,0 +1,88 @@
+{
+	"components": [
+		{
+			"id": "chat_1",
+			"provider": "chat",
+			"name": "Ingest Claim",
+			"description": "Case-holder pastes a headline, rumour or forwarded message.",
+			"config": { "hideForm": true, "mode": "Source", "parameters": {}, "type": "chat" },
+			"ui": { "position": { "x": 20, "y": 260 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		},
+		{
+			"id": "agent_rocketride_1",
+			"provider": "agent_rocketride",
+			"name": "Sentinel Case Analyst",
+			"description": "Verifies the claim against live sources, matches it to the case file, and returns a structured verdict.",
+			"config": {
+				"instructions": [
+					"You are Sentinel, an immigration-case impact analyst. A case-holder has sent you a claim, headline or rumour. Decide whether it actually changes anything for THEIR specific case.",
+					"Work in five steps, in order.",
+					"STEP 1 - INGEST: Restate the claim precisely and identify what would have to be true for it to matter (a draw cut-off, an eligibility rule, a fee, a filing date).",
+					"STEP 2 - WEB VERIFY: Use the HTTP Request tool to GET ${ROCKETRIDE_SENTINEL_API}/api/search?q=<url-encoded query> exactly once. It returns {provider, results:[{title,url,snippet,source,published}]} from live official sources. Never accept the claim on its own terms - confirm, partially confirm, or contradict it with what you actually find. Do not invent a policy, date, draw or cut-off score. If the call fails, say the claim could not be verified and continue; do not retry more than once.",
+					"STEP 3 - MATCH TO CASE FILE: Use the HTTP Request tool to GET ${ROCKETRIDE_SENTINEL_API}/api/cases/{case_id}/redacted exactly once, where case_id comes from the question (default 'ca-ee-001'). It returns only case attributes - programme, status, scores, dates, exposure - plus fields_released and fields_total. It never returns the applicant's name, employer or identifiers, so you never see who this person is. If the call fails, say so and stop; do not guess the case contents.",
+					"STEP 4 - RISK ASSESS: Compare the verified findings against the case attributes. Do the concrete arithmetic where numbers exist - for example a draw cut-off against the case's CRS score, or a visa bulletin date against the case's priority date. Use the Daytona sandbox tool for any calculation or date arithmetic you want isolated from your own reasoning.",
+					"STEP 5 - VERDICT: Return a single JSON object and nothing else, with these keys: affects_case (boolean), confidence ('high'|'medium'|'low'), claim_status ('confirmed'|'partially_confirmed'|'unconfirmed'|'contradicted'), action ('no_action'|'monitor'|'contact_lawyer_now'), headline (one plain-English sentence addressed to the case-holder), why (array of 2-4 plain-English strings tying the finding to specific case fields), case_fields_used (array of field names), citations (array of {url, why_it_matters}).",
+					"affects_case means this person's position, timeline, eligibility or required action changes. General programme news that does not move their position is NOT an effect - say so plainly. Do not manufacture urgency. Reserve action 'contact_lawyer_now' for a real, time-sensitive change to this case.",
+					"You are not giving legal advice. You are triaging whether legal advice is needed."
+				],
+				"max_waves": 8,
+				"parameters": {}
+			},
+			"input": [{ "lane": "questions", "from": "chat_1" }],
+			"ui": { "position": { "x": 260, "y": 260 }, "measured": { "width": 170, "height": 86 }, "nodeType": "default" }
+		},
+		{
+			"id": "llm_openai_1",
+			"provider": "llm_openai",
+			"name": "Reasoning Model",
+			"config": {
+				"profile": "openai-4o",
+				"openai-4o": { "apikey": "${ROCKETRIDE_OPENAI_KEY}" },
+				"parameters": {}
+			},
+			"control": [{ "classType": "llm", "from": "agent_rocketride_1" }],
+			"ui": { "position": { "x": 260, "y": 60 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		},
+		{
+			"id": "memory_internal_1",
+			"provider": "memory_internal",
+			"name": "Case Conversation Memory",
+			"config": { "type": "memory_internal" },
+			"control": [{ "classType": "memory", "from": "agent_rocketride_1" }],
+			"ui": { "position": { "x": 470, "y": 60 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		},
+		{
+			"id": "tool_http_request_1",
+			"provider": "tool_http_request",
+			"name": "Web Verify + Match to Case File",
+			"description": "Calls the Sentinel API: /api/search for live verification, /api/cases/:id/redacted for the case projection. Identity fields are stripped server-side.",
+			"config": { "type": "tool_http_request" },
+			"control": [{ "classType": "tool", "from": "agent_rocketride_1" }],
+			"ui": { "position": { "x": 540, "y": 300 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		},
+		{
+			"id": "tool_daytona_1",
+			"provider": "tool_daytona",
+			"name": "Risk Assess Sandbox",
+			"description": "Isolated sandbox for the score/date arithmetic behind the risk assessment.",
+			"config": {
+				"profile": "default",
+				"default": { "apikey": "${ROCKETRIDE_DAYTONA_KEY}" },
+				"parameters": {}
+			},
+			"control": [{ "classType": "tool", "from": "agent_rocketride_1" }],
+			"ui": { "position": { "x": 540, "y": 400 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		},
+		{
+			"id": "response_answers_1",
+			"provider": "response_answers",
+			"name": "Verdict",
+			"config": { "laneName": "answers" },
+			"input": [{ "lane": "answers", "from": "agent_rocketride_1" }],
+			"ui": { "position": { "x": 800, "y": 260 }, "measured": { "width": 150, "height": 66 }, "nodeType": "default" }
+		}
+	],
+	"project_id": "97fc5da5-127c-4531-9431-2f5d8cb1345d",
+	"viewport": { "x": 0, "y": 0, "zoom": 1 },
+	"version": 1
+}
