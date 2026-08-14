@@ -1,0 +1,48 @@
+{
+  "policyVersion": "1.0.0",
+  "updatedAt": "2026-08-14T00:00:00Z",
+  "allowedProviderModes": ["hosted_single_provider", "hosted_multi_provider", "self_hosted", "disabled"],
+  "currentMode": "hosted_single_provider",
+  "timeoutMs": 30000,
+  "maxRetries": 2,
+  "fallbackRequired": true,
+  "disallowedSensitiveCategories": [
+    "applicantName",
+    "employer",
+    "role",
+    "receiptNumber",
+    "passportNumber",
+    "aNumber",
+    "socialSecurityNumber",
+    "dateOfBirth",
+    "email",
+    "phone",
+    "address",
+    "alienRegistrationNumber"
+  ],
+  "allowedProjectionFields": {
+    "us_employment_based": [
+      "caseType",
+      "preferenceCategory",
+      "chargeabilityCountry",
+      "priorityDate",
+      "caseStatus",
+      "chartUseContext",
+      "filingDate",
+      "i140ApprovalDate",
+      "concurrentFiling"
+    ],
+    "ca_express_entry": [
+      "caseType",
+      "programme",
+      "crsScore",
+      "categoryEligibility",
+      "drawType",
+      "profileStatus",
+      "profileSubmittedAt",
+      "tieBreakTimestamp"
+    ]
+  },
+  "blockOnValidationFailure": true,
+  "auditPayloadHash": true
+}

@@ -1,0 +1,58 @@
+{
+  "registryVersion": "1.0.0",
+  "updatedAt": "2026-08-14T00:00:00Z",
+  "sources": [
+    {
+      "sourceId": "dos-visa-bulletin",
+      "authorityName": "U.S. Department of State – Bureau of Consular Affairs",
+      "jurisdiction": "US",
+      "sourceFamily": "visa_bulletin",
+      "canonicalUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+      "policyCategory": "employment_based_immigration",
+      "status": "active",
+      "description": "Monthly Visa Bulletin with final action dates and dates for filing for employment-based and family-based preference categories by country of chargeability.",
+      "addedAt": "2026-08-14T00:00:00Z",
+      "suspendedAt": null,
+      "suspensionReason": null
+    },
+    {
+      "sourceId": "uscis-chart-use-guidance",
+      "authorityName": "U.S. Citizenship and Immigration Services",
+      "jurisdiction": "US",
+      "sourceFamily": "chart_use_guidance",
+      "canonicalUrl": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates",
+      "policyCategory": "adjustment_of_status",
+      "status": "active",
+      "description": "Monthly USCIS guidance on which Visa Bulletin chart (Final Action Dates or Dates for Filing) to use for adjustment of status applications.",
+      "addedAt": "2026-08-14T00:00:00Z",
+      "suspendedAt": null,
+      "suspensionReason": null
+    },
+    {
+      "sourceId": "canada-express-entry-rounds",
+      "authorityName": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "jurisdiction": "CA",
+      "sourceFamily": "express_entry_rounds",
+      "canonicalUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+      "policyCategory": "express_entry",
+      "status": "active",
+      "description": "Official rounds of invitations page for Express Entry, including CRS cut-off scores, draw types, programme categories, and invitation counts.",
+      "addedAt": "2026-08-14T00:00:00Z",
+      "suspendedAt": null,
+      "suspensionReason": null
+    },
+    {
+      "sourceId": "ircc-programme-notices",
+      "authorityName": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "jurisdiction": "CA",
+      "sourceFamily": "ircc_notices",
+      "canonicalUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices.html",
+      "policyCategory": "programme_notices",
+      "status": "active",
+      "description": "Official IRCC notices page for programme changes, policy updates, and operational announcements affecting Express Entry and other immigration streams.",
+      "addedAt": "2026-08-14T00:00:00Z",
+      "suspendedAt": null,
+      "suspensionReason": null
+    }
+  ]
+}

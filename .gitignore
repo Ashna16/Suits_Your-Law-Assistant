@@ -8,3 +8,8 @@ server/data/security-scan.json
 # Local Claude Code settings — records approved commands, which can include
 # tokens passed on a command line.
 .claude/settings.local.json
+.forge-commit-ready
+.forge/project-id
+.forge/hook-version
+.forge/changed-files.log
+.claude/hooks/
