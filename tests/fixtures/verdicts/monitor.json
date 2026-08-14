@@ -1,0 +1,26 @@
+{
+  "outcome": "monitor",
+  "urgency": "monitor",
+  "urgencyRationale": null,
+  "fallback": {
+    "isFallback": false,
+    "status": "none"
+  },
+  "summary": "Recent Express Entry draws show a downward trend in CRS cut-offs. Your score of 491 is currently 3 points above the latest cut-off. No action is needed this week, but continued monitoring is recommended.",
+  "factualClaims": [
+    "The last three Express Entry draws had CRS cut-offs of 495, 492, and 488.",
+    "The case-holder's CRS score is 491."
+  ],
+  "citationsRequired": true,
+  "checkedSources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+      "title": "Rounds of invitations – Express Entry",
+      "retrievedAt": "2026-08-14T09:00:00Z"
+    }
+  ],
+  "uncertaintyReason": null,
+  "legalBoundaryNotice": "Sentinel triages whether review may be needed. This is not legal advice.",
+  "createdAt": "2026-08-14T09:01:00Z",
+  "correlationId": "c3d4e5f6-a7b8-9012-cdef-123456789012"
+}

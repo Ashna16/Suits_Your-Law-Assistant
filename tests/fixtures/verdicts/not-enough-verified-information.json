@@ -1,0 +1,23 @@
+{
+  "outcome": "not_enough_verified_information",
+  "urgency": "none",
+  "urgencyRationale": null,
+  "fallback": {
+    "isFallback": false,
+    "status": "none"
+  },
+  "summary": "The claim could not be confirmed or denied based on currently available verified sources. No official IRCC or USCIS source corroborates the reported change.",
+  "factualClaims": [],
+  "citationsRequired": false,
+  "checkedSources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices.html",
+      "title": "IRCC Notices",
+      "retrievedAt": "2026-08-14T07:00:00Z"
+    }
+  ],
+  "uncertaintyReason": "No official source corroborates the claim. The only references found were unverified social media posts.",
+  "legalBoundaryNotice": "Sentinel triages whether review may be needed. This is not legal advice.",
+  "createdAt": "2026-08-14T07:01:00Z",
+  "correlationId": "f6a7b8c9-d0e1-2345-fabc-456789012345"
+}
