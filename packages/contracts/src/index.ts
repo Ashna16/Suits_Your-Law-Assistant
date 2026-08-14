@@ -35,3 +35,39 @@ export {
 export type {
   VerdictResponse,
 } from './verdict.js';
+
+// Source registry
+export {
+  Jurisdiction,
+  SourceFamily,
+  PolicyCategory,
+  SourceStatus,
+  OfficialSourceEntrySchema,
+  SourceVersionStatus,
+  SourceVersionMetadataSchema,
+  OfficialSourceRegistrySchema,
+  validateRegistry,
+  findSource,
+  isActiveSource,
+  getSourceVersionErrors,
+  validateSourceForGrounding,
+} from './source.js';
+
+export type {
+  OfficialSourceEntry,
+  SourceVersionMetadata,
+  OfficialSourceRegistry,
+} from './source.js';
+
+// Citation references
+export {
+  CitationReferenceSchema,
+  GroundedFactualClaimSchema,
+  validateCitationReference,
+  getCitationErrors,
+} from './citation.js';
+
+export type {
+  CitationReference,
+  GroundedFactualClaim,
+} from './citation.js';

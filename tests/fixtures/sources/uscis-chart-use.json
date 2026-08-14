@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "sourceId": "uscis-chart-use-guidance",
+    "authorityName": "U.S. Citizenship and Immigration Services",
+    "jurisdiction": "US",
+    "sourceFamily": "chart_use_guidance",
+    "canonicalUrl": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates",
+    "policyCategory": "adjustment_of_status",
+    "status": "active",
+    "description": "Monthly USCIS chart-use guidance for adjustment of status.",
+    "addedAt": "2026-08-14T00:00:00Z",
+    "suspendedAt": null,
+    "suspensionReason": null
+  },
+  "currentVersion": {
+    "sourceId": "uscis-chart-use-guidance",
+    "versionId": "chart-use-2026-10",
+    "retrievedUrl": "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates",
+    "retrievedAt": "2026-08-14T09:00:00Z",
+    "sourceHash": "sha256:c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4",
+    "versionLabel": "October 2026 Chart Use Guidance",
+    "versionStatus": "current",
+    "publicationDate": "2026-09-15T00:00:00Z",
+    "effectiveDate": "2026-10-01T00:00:00Z",
+    "archivedSnapshotRef": "s3://sentinel-sources/uscis-chart-use/chart-use-2026-10.html"
+  }
+}
