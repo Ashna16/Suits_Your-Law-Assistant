@@ -1,0 +1,12 @@
+{
+  "profile": {
+    "caseType": "us_employment_based",
+    "preferenceCategory": "EB-2",
+    "chargeabilityCountry": null,
+    "priorityDate": "2015-03-01",
+    "caseStatus": "pending",
+    "chartUseContext": null
+  },
+  "missingFields": ["chargeabilityCountry"],
+  "description": "US EB-2 case missing chargeability country — cannot proceed to bulletin matching"
+}

@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "caseType": "ca_express_entry",
+    "programme": "federal_skilled_worker",
+    "crsScore": 475,
+    "categoryEligibility": ["stem"],
+    "drawType": "general",
+    "profileStatus": "active",
+    "profileSubmittedAt": "2026-06-01T14:30:00Z",
+    "tieBreakTimestamp": "2026-06-01T14:30:00Z",
+    "notes": null
+  },
+  "rawRecord": {
+    "caseId": "case-ca-ee-001",
+    "profile": {
+      "caseType": "ca_express_entry",
+      "programme": "federal_skilled_worker",
+      "crsScore": 475,
+      "categoryEligibility": ["stem"],
+      "drawType": "general",
+      "profileStatus": "active",
+      "profileSubmittedAt": "2026-06-01T14:30:00Z",
+      "tieBreakTimestamp": "2026-06-01T14:30:00Z",
+      "notes": null
+    },
+    "identityFields": {
+      "applicantName": "Redacted Applicant",
+      "passportNumber": "AB1234567"
+    },
+    "createdAt": "2026-06-01T14:30:00Z",
+    "updatedAt": "2026-08-14T08:00:00Z"
+  }
+}

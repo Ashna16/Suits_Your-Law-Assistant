@@ -1,0 +1,26 @@
+{
+  "outcome": "affected",
+  "urgency": "time_sensitive_review",
+  "urgencyRationale": "Express Entry draw #312 cut-off of 488 is at or below the case-holder's CRS score of 491. This is a time-sensitive window that may warrant review by a qualified professional.",
+  "fallback": {
+    "isFallback": false,
+    "status": "none"
+  },
+  "summary": "The latest Express Entry draw cut-off of 488 is below your CRS score of 491. This development may warrant review with a qualified professional to determine next steps.",
+  "factualClaims": [
+    "Express Entry draw #312 was held on 2026-08-10 with a CRS cut-off of 488.",
+    "The case-holder's current CRS score is 491."
+  ],
+  "citationsRequired": true,
+  "checkedSources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+      "title": "Rounds of invitations – Express Entry",
+      "retrievedAt": "2026-08-14T12:00:00Z"
+    }
+  ],
+  "uncertaintyReason": null,
+  "legalBoundaryNotice": "Sentinel triages whether review may be needed. This is not legal advice.",
+  "createdAt": "2026-08-14T12:01:30Z",
+  "correlationId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+}
