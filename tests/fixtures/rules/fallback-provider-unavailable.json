@@ -1,0 +1,43 @@
+{
+  "description": "Fallback result when the model provider is unavailable",
+  "ruleResult": {
+    "ruleFamily": "fallback_reasoner",
+    "ruleVersion": "1.0.0",
+    "caseType": "us_employment_based",
+    "outcome": "fallback",
+    "evidencePosture": "absent",
+    "riskLevel": "low",
+    "urgency": "none",
+    "urgencyRationale": null,
+    "fallbackStatus": "provider_unavailable",
+    "fallbackReason": "Model provider did not respond within the configured timeout",
+    "sourceReferences": [],
+    "requiredFieldsChecked": ["caseType", "preferenceCategory", "chargeabilityCountry", "priorityDate", "caseStatus"],
+    "missingFields": [],
+    "summary": "The model provider is currently unavailable. A deterministic local evaluation was performed instead. This is not legal advice.",
+    "auditTrace": {
+      "ruleFamily": "fallback_reasoner",
+      "ruleVersion": "1.0.0",
+      "normalizedInputSummary": {
+        "caseType": "us_employment_based",
+        "preferenceCategory": "EB-2",
+        "chargeabilityCountry": "INDIA",
+        "priorityDate": "2015-03-01",
+        "caseStatus": "pending"
+      },
+      "sourceSnapshotIds": [],
+      "missingFields": [],
+      "decisionPath": [
+        "load_case_projection",
+        "attempt_provider_call",
+        "provider_timeout",
+        "invoke_fallback_reasoner",
+        "classify_as_fallback"
+      ],
+      "outcome": "fallback",
+      "executionDurationMs": 30012
+    },
+    "evaluatedAt": "2026-08-14T10:05:00Z",
+    "correlationId": "f6a7b8c9-d0e1-2345-fabc-456789012345"
+  }
+}

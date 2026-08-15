@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "sourceId": "canada-express-entry-rounds",
+    "authorityName": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "jurisdiction": "CA",
+    "sourceFamily": "express_entry_rounds",
+    "canonicalUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+    "policyCategory": "express_entry",
+    "status": "active",
+    "description": "Official Express Entry rounds of invitations page.",
+    "addedAt": "2026-08-14T00:00:00Z",
+    "suspendedAt": null,
+    "suspensionReason": null
+  },
+  "currentVersion": {
+    "sourceId": "canada-express-entry-rounds",
+    "versionId": "ee-rounds-2026-08-10",
+    "retrievedUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+    "retrievedAt": "2026-08-14T10:00:00Z",
+    "sourceHash": "sha256:d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5",
+    "versionLabel": "Express Entry Draw #312 – August 10, 2026",
+    "versionStatus": "current",
+    "publicationDate": "2026-08-10T00:00:00Z",
+    "effectiveDate": null,
+    "archivedSnapshotRef": "s3://sentinel-sources/canada-ee-rounds/ee-rounds-2026-08-10.html"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "description": "US EB-3 All Other case not affected — priority date is current",
+  "ruleResult": {
+    "ruleFamily": "us_visa_bulletin_matcher",
+    "ruleVersion": "1.0.0",
+    "caseType": "us_employment_based",
+    "outcome": "not_affected",
+    "evidencePosture": "verified",
+    "riskLevel": "none",
+    "urgency": "none",
+    "urgencyRationale": null,
+    "fallbackStatus": "none",
+    "fallbackReason": null,
+    "sourceReferences": [
+      {
+        "sourceId": "dos-visa-bulletin",
+        "sourceSnapshotId": "vb-2026-09-snapshot-001",
+        "sourceHash": "sha256:a1b2c3d4e5f6",
+        "sourceUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+        "publicationDate": "2026-08-10T00:00:00Z",
+        "effectiveDate": "2026-09-01T00:00:00Z",
+        "jurisdiction": "US",
+        "sourceFamily": "visa_bulletin"
+      }
+    ],
+    "requiredFieldsChecked": ["caseType", "preferenceCategory", "chargeabilityCountry", "priorityDate", "caseStatus"],
+    "missingFields": [],
+    "summary": "The September 2026 Visa Bulletin shows no change affecting EB-3 All Other cases with your priority date.",
+    "auditTrace": {
+      "ruleFamily": "us_visa_bulletin_matcher",
+      "ruleVersion": "1.0.0",
+      "normalizedInputSummary": {
+        "caseType": "us_employment_based",
+        "preferenceCategory": "EB-3",
+        "chargeabilityCountry": "ALL_OTHER",
+        "priorityDate": "2022-06-01",
+        "caseStatus": "pending"
+      },
+      "sourceSnapshotIds": ["vb-2026-09-snapshot-001"],
+      "missingFields": [],
+      "decisionPath": [
+        "load_case_projection",
+        "fetch_current_bulletin",
+        "compare_priority_date_to_cutoff",
+        "no_retrogression_detected",
+        "classify_as_not_affected"
+      ],
+      "outcome": "not_affected",
+      "executionDurationMs": 38
+    },
+    "evaluatedAt": "2026-08-14T10:01:00Z",
+    "correlationId": "b2c3d4e5-f6a7-8901-bcde-f12345678901"
+  }
+}

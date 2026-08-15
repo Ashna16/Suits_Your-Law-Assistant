@@ -1,0 +1,27 @@
+{
+  "outcome": "urgent_review",
+  "urgency": "urgent_review",
+  "urgencyRationale": "The October 2026 Visa Bulletin shows the EB-2 India final action date advancing to 01-MAR-2015, which matches the case-holder's priority date of 15-FEB-2015. This filing window may close in the next bulletin. Review may be needed with a qualified professional.",
+  "fallback": {
+    "isFallback": false,
+    "status": "none"
+  },
+  "summary": "The October 2026 Visa Bulletin shows your EB-2 India priority date is now current. Consider consulting a qualified professional about potential next steps.",
+  "factualClaims": [
+    "The October 2026 Visa Bulletin advances the EB-2 India final action date to 01-MAR-2015.",
+    "The case-holder's priority date is 15-FEB-2015.",
+    "The priority date is now current, meaning the filing window is open."
+  ],
+  "citationsRequired": true,
+  "checkedSources": [
+    {
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+      "title": "Visa Bulletin – U.S. Department of State",
+      "retrievedAt": "2026-08-14T08:00:00Z"
+    }
+  ],
+  "uncertaintyReason": null,
+  "legalBoundaryNotice": "Sentinel triages whether review may be needed. This is not legal advice.",
+  "createdAt": "2026-08-14T08:01:00Z",
+  "correlationId": "d4e5f6a7-b8c9-0123-defa-234567890123"
+}

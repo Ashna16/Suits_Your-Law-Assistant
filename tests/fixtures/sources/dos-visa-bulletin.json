@@ -1,0 +1,39 @@
+{
+  "entry": {
+    "sourceId": "dos-visa-bulletin",
+    "authorityName": "U.S. Department of State – Bureau of Consular Affairs",
+    "jurisdiction": "US",
+    "sourceFamily": "visa_bulletin",
+    "canonicalUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "policyCategory": "employment_based_immigration",
+    "status": "active",
+    "description": "Monthly Visa Bulletin with final action dates.",
+    "addedAt": "2026-08-14T00:00:00Z",
+    "suspendedAt": null,
+    "suspensionReason": null
+  },
+  "currentVersion": {
+    "sourceId": "dos-visa-bulletin",
+    "versionId": "vb-2026-10",
+    "retrievedUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-october-2026.html",
+    "retrievedAt": "2026-08-14T08:00:00Z",
+    "sourceHash": "sha256:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+    "versionLabel": "October 2026 Visa Bulletin",
+    "versionStatus": "current",
+    "publicationDate": "2026-09-10T00:00:00Z",
+    "effectiveDate": "2026-10-01T00:00:00Z",
+    "archivedSnapshotRef": "s3://sentinel-sources/dos-visa-bulletin/vb-2026-10.html"
+  },
+  "historicalVersion": {
+    "sourceId": "dos-visa-bulletin",
+    "versionId": "vb-2026-09",
+    "retrievedUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-september-2026.html",
+    "retrievedAt": "2026-07-12T08:00:00Z",
+    "sourceHash": "sha256:b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3",
+    "versionLabel": "September 2026 Visa Bulletin",
+    "versionStatus": "historical",
+    "publicationDate": "2026-08-12T00:00:00Z",
+    "effectiveDate": "2026-09-01T00:00:00Z",
+    "archivedSnapshotRef": "s3://sentinel-sources/dos-visa-bulletin/vb-2026-09.html"
+  }
+}

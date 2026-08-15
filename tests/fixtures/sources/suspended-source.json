@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "sourceId": "uscis-processing-times-legacy",
+    "authorityName": "U.S. Citizenship and Immigration Services",
+    "jurisdiction": "US",
+    "sourceFamily": "uscis_processing",
+    "canonicalUrl": "https://egov.uscis.gov/processing-times/",
+    "policyCategory": "processing_times",
+    "status": "suspended",
+    "description": "Legacy USCIS processing times page that was replaced by a new URL structure.",
+    "addedAt": "2026-06-01T00:00:00Z",
+    "suspendedAt": "2026-07-15T00:00:00Z",
+    "suspensionReason": "URL structure changed; new endpoint at uscis.gov/processing-times requires review before reactivation."
+  },
+  "lastVersion": {
+    "sourceId": "uscis-processing-times-legacy",
+    "versionId": "proc-times-2026-07-01",
+    "retrievedUrl": "https://egov.uscis.gov/processing-times/",
+    "retrievedAt": "2026-07-01T08:00:00Z",
+    "sourceHash": "sha256:e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6",
+    "versionLabel": "Processing Times – July 2026",
+    "versionStatus": "historical",
+    "publicationDate": "2026-07-01T00:00:00Z",
+    "effectiveDate": null,
+    "archivedSnapshotRef": "s3://sentinel-sources/uscis-processing/proc-times-2026-07-01.html"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Government source returns HTTP 200 but with empty or non-HTML content",
+  "sourceConfig": {
+    "sourceKey": "canada-express-entry",
+    "sourceName": "Canada Express Entry Rounds",
+    "jurisdiction": "CA",
+    "canonicalUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+    "fetchTimeoutMs": 20000,
+    "retryPolicy": { "maxRetries": 0, "baseDelayMs": 1000, "maxDelayMs": 10000 },
+    "allowedRedirectDomains": ["canada.ca"],
+    "active": true
+  },
+  "mockResponse": {
+    "status": 200,
+    "headers": { "content-type": "application/octet-stream" },
+    "body": ""
+  },
+  "expectedState": "parse_deferred"
+}

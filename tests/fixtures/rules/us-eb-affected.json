@@ -1,0 +1,54 @@
+{
+  "description": "US EB-2 India case affected by visa bulletin retrogression",
+  "ruleResult": {
+    "ruleFamily": "us_visa_bulletin_matcher",
+    "ruleVersion": "1.0.0",
+    "caseType": "us_employment_based",
+    "outcome": "affected",
+    "evidencePosture": "verified",
+    "riskLevel": "high",
+    "urgency": "time_sensitive_review",
+    "urgencyRationale": "Priority date retrogression detected for EB-2 India; review may be needed",
+    "fallbackStatus": "none",
+    "fallbackReason": null,
+    "sourceReferences": [
+      {
+        "sourceId": "dos-visa-bulletin",
+        "sourceSnapshotId": "vb-2026-09-snapshot-001",
+        "sourceHash": "sha256:a1b2c3d4e5f6",
+        "sourceUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+        "publicationDate": "2026-08-10T00:00:00Z",
+        "effectiveDate": "2026-09-01T00:00:00Z",
+        "jurisdiction": "US",
+        "sourceFamily": "visa_bulletin"
+      }
+    ],
+    "requiredFieldsChecked": ["caseType", "preferenceCategory", "chargeabilityCountry", "priorityDate", "caseStatus"],
+    "missingFields": [],
+    "summary": "The September 2026 Visa Bulletin shows a retrogression for EB-2 India; this may warrant review of your pending case.",
+    "auditTrace": {
+      "ruleFamily": "us_visa_bulletin_matcher",
+      "ruleVersion": "1.0.0",
+      "normalizedInputSummary": {
+        "caseType": "us_employment_based",
+        "preferenceCategory": "EB-2",
+        "chargeabilityCountry": "INDIA",
+        "priorityDate": "2015-03-01",
+        "caseStatus": "pending"
+      },
+      "sourceSnapshotIds": ["vb-2026-09-snapshot-001"],
+      "missingFields": [],
+      "decisionPath": [
+        "load_case_projection",
+        "fetch_current_bulletin",
+        "compare_priority_date_to_cutoff",
+        "detect_retrogression",
+        "classify_as_affected"
+      ],
+      "outcome": "affected",
+      "executionDurationMs": 42
+    },
+    "evaluatedAt": "2026-08-14T10:00:00Z",
+    "correlationId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  }
+}
