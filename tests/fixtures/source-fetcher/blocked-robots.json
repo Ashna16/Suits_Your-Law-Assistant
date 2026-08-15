@@ -1,0 +1,20 @@
+{
+  "description": "Government source returns HTTP 403 Forbidden (robots or WAF block)",
+  "sourceConfig": {
+    "sourceKey": "dos-visa-bulletin",
+    "sourceName": "DOS Visa Bulletin",
+    "jurisdiction": "US",
+    "canonicalUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "fetchTimeoutMs": 20000,
+    "retryPolicy": { "maxRetries": 0, "baseDelayMs": 1000, "maxDelayMs": 10000 },
+    "allowedRedirectDomains": [],
+    "active": true
+  },
+  "mockResponse": {
+    "status": 403,
+    "headers": { "content-type": "text/html" },
+    "body": "<html><body>Access Denied</body></html>"
+  },
+  "expectedState": "blocked",
+  "expectedErrorClass": "HTTP_403"
+}

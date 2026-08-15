@@ -1,0 +1,19 @@
+{
+  "description": "Successful HTML retrieval from an official source",
+  "sourceConfig": {
+    "sourceKey": "dos-visa-bulletin",
+    "sourceName": "DOS Visa Bulletin",
+    "jurisdiction": "US",
+    "canonicalUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "fetchTimeoutMs": 20000,
+    "retryPolicy": { "maxRetries": 3, "baseDelayMs": 1000, "maxDelayMs": 10000 },
+    "allowedRedirectDomains": ["travel.state.gov"],
+    "active": true
+  },
+  "mockResponse": {
+    "status": 200,
+    "headers": { "content-type": "text/html; charset=utf-8" },
+    "body": "<html><head><title>Visa Bulletin</title></head><body><h1>September 2026</h1></body></html>"
+  },
+  "expectedState": "success"
+}

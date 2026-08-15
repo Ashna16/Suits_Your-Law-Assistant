@@ -1,0 +1,20 @@
+{
+  "description": "Government source returns an HTTP 500 error",
+  "sourceConfig": {
+    "sourceKey": "uscis-chart-use",
+    "sourceName": "USCIS Chart Use Guidance",
+    "jurisdiction": "US",
+    "canonicalUrl": "https://www.uscis.gov/visabulletininfo",
+    "fetchTimeoutMs": 20000,
+    "retryPolicy": { "maxRetries": 2, "baseDelayMs": 100, "maxDelayMs": 1000 },
+    "allowedRedirectDomains": [],
+    "active": true
+  },
+  "mockResponse": {
+    "status": 500,
+    "headers": { "content-type": "text/html" },
+    "body": "<html><body>Internal Server Error</body></html>"
+  },
+  "expectedState": "unavailable",
+  "expectedErrorClass": "NETWORK_ERROR"
+}

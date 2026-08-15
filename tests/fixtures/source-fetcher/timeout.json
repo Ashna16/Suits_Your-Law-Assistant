@@ -1,0 +1,15 @@
+{
+  "description": "Request times out before the government host responds",
+  "sourceConfig": {
+    "sourceKey": "dos-visa-bulletin",
+    "sourceName": "DOS Visa Bulletin",
+    "jurisdiction": "US",
+    "canonicalUrl": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "fetchTimeoutMs": 20000,
+    "retryPolicy": { "maxRetries": 0, "baseDelayMs": 1000, "maxDelayMs": 10000 },
+    "allowedRedirectDomains": [],
+    "active": true
+  },
+  "expectedState": "timeout",
+  "expectedErrorClass": "TIMEOUT"
+}
